@@ -1,4 +1,4 @@
 order_book
 *.exe
 build/
-.vscode
+.vscode/
