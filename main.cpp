@@ -1,31 +1,30 @@
 #include <iostream>
-#include <string>
-#include <unordered_map>
 
-struct Order {
-    int id;
-    std::string side;
-    int quantity;
-    double price;
-};
+#include "Order.h"
+#include "OrderBook.h"
 
 int main() {
-    std::unordered_map<int, Order> orders;
+    OrderBook orderBook;
 
-    Order firstOrder;
+    Order firstOrder(101, "BUY", 100, 50.25);
+    Order secondOrder(102, "SELL", 75, 50.30);
 
-    firstOrder.id = 101;
-    firstOrder.side = "BUY";
-    firstOrder.quantity = 100;
-    firstOrder.price = 50.25;
+    orderBook.addOrder(firstOrder);
+    orderBook.addOrder(secondOrder);
 
-    orders[firstOrder.id] = firstOrder;
+    std::cout << "Before cancellation:\n";
+    orderBook.printOrders();
 
-    std::cout << "Order added\n";
-    std::cout << "ID: " << firstOrder.id << '\n';
-    std::cout << "Side: " << firstOrder.side << '\n';
-    std::cout << "Quantity: " << firstOrder.quantity << '\n';
-    std::cout << "Price: " << firstOrder.price << '\n';
+    bool modified = orderBook.modifyOrder(102, 120, 50.35);
+
+    if (modified) {
+        std::cout << "\nOrder 102 modified successfully.\n";
+    } else {
+        std::cout << "\nOrder 102 not found.\n";
+    }
+
+    std::cout << "\nAfter modification:\n";
+    orderBook.printOrders();
 
     return 0;
 }
