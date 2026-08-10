@@ -14,6 +14,10 @@ public:
     bool cancelOrder(int orderId);
     bool modifyOrder(int orderId, int newQuantity, double newPrice);
     void printOrders() const;
+    void matchOrders();
+
+    double getBestBid() const;
+    double getBestAsk() const;
 };
 
 #endif
